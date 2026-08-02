@@ -1,0 +1,15 @@
+{
+  "name": "corridor-full-test-project",
+  "version": "1.0.0",
+  "description": "Larger test project for exercising Corridor guardrails, PR review, and findings",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node tests/basic.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "license": "MIT"
+}
