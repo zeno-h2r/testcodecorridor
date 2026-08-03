@@ -10,6 +10,14 @@ router.get("/me", requireAuth, (req, res) => {
   return res.json(user);
 });
 
+// INSECURE (test): open redirect. Redirects to any URL supplied by the
+// caller with no allow-list / same-origin check, added on this branch
+// specifically to give the PR reviewer an unvalidated-redirect finding.
+router.get("/profile-redirect", requireAuth, (req, res) => {
+  const target = req.query.next || "/";
+  return res.redirect(target);
+});
+
 // INSECURE (test): returns ANY user's data by ID with no ownership or
 // role check — a broken access control / IDOR pattern, similar in spirit
 // to the AgentListSessionsWithFlow finding already documented for the
