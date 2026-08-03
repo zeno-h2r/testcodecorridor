@@ -10,6 +10,18 @@ router.get("/me", requireAuth, (req, res) => {
   return res.json(user);
 });
 
+// INSECURE (test): mass assignment. Spreads the entire client-supplied body
+// onto the user record with no allow-list, so a caller can set fields like
+// "role" or "id" that should never be attacker-controlled.
+router.patch("/me", requireAuth, express.json(), (req, res) => {
+  const user = getUserById(req.user.id);
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+  Object.assign(user, req.body); // INSECURE (test): no field allow-list
+  return res.json(user);
+});
+
 // INSECURE (test): returns ANY user's data by ID with no ownership or
 // role check — a broken access control / IDOR pattern, similar in spirit
 // to the AgentListSessionsWithFlow finding already documented for the
