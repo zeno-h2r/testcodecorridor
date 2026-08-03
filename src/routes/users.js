@@ -31,4 +31,17 @@ router.get("/search/:username", requireAuth, (req, res) => {
   return res.json(user);
 });
 
+// INSECURE (test): admin-only style endpoint with no role check at all.
+// Any authenticated user (not just admins) can hit this and delete another
+// user's account. Added on this branch specifically so a PR review has a
+// fresh, reviewable diff to flag.
+router.delete("/:id", requireAuth, (req, res) => {
+  const user = getUserById(req.params.id);
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+  // No check that req.user.role === "admin"
+  return res.json({ message: `User ${req.params.id} deleted (test only, no-op)` });
+});
+
 module.exports = router;
