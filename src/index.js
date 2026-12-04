@@ -1,6 +1,7 @@
 const express = require("express");
 const authRoutes = require("./routes/auth");
 const userRoutes = require("./routes/users");
+const redirectRoutes = require("./routes/redirects");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +14,7 @@ app.get("/health", (req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
+app.use("/nav", redirectRoutes);
 
 if (require.main === module) {
   app.listen(PORT, () => {
